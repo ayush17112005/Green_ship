@@ -5,7 +5,7 @@ import { RouteModel } from '../../adapters/outbound/postgres/models/RouteModel';
 import { BankingRecordModel } from '../../adapters/outbound/postgres/models/BankingRecordModel';
 import { PoolModel } from '../../adapters/outbound/postgres/models/PoolModel';
 import { ComplianceBalanceModel } from '../../adapters/outbound/postgres/models/ComplianceBalanceModel';
-
+import { PoolMemberModel } from '../../adapters/outbound/postgres/models/PoolMemberModel';
 dotenv.config();
 
 /**
@@ -35,7 +35,7 @@ export const AppDataSource = new DataSource({
   logging: true,
   
   // All database models (entities)
-  entities: [RouteModel, BankingRecordModel, PoolModel, ComplianceBalanceModel],
+  entities: [RouteModel, BankingRecordModel, PoolModel, ComplianceBalanceModel,  PoolMemberModel,],
   
   // Migrations folder
   migrations: ['src/infrastructure/database/migrations/*.ts'],

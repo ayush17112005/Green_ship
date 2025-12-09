@@ -30,7 +30,7 @@ const routes = [
     ghg_intensity: 91.0,
     fuel_consumption: 5000,
     distance: 12000,
-    is_baseline: false,
+    is_baseline: true
   },
   {
     route_id: 'R002',

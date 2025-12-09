@@ -1,5 +1,5 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
+import { PoolMemberModel } from './PoolMemberModel';
 /**
  * Pool Database Model (TypeORM Entity)
  * 
@@ -20,9 +20,6 @@ export class PoolModel {
   @Column({ type: 'int' })
   year!: number;
 
-  @Column({ type: 'jsonb' })
-  members!: any; // JSON array of PoolMember objects
-
   @Column({ type: 'decimal', precision: 20, scale: 2 })
   total_cb!: number;  // Total compliance balance (gCO₂e)
 
@@ -40,4 +37,7 @@ export class PoolModel {
 
   @UpdateDateColumn()
   updated_at!: Date;
+
+  @OneToMany(() => PoolMemberModel, member => member.pool, { cascade: true, eager: true })
+  poolMembers!: PoolMemberModel[];  // ← One pool has many members
 }
