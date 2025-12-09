@@ -5,28 +5,40 @@ import ComplianceController from '../controllers/ComplianceController';
  * Compliance Routes
  * 
  * Base path: /api/compliance
- * 
- * Endpoints:
- * - GET /api/compliance/cb - Calculate Compliance Balance
  */
 
-// Create a new Router instance
 const router = Router();
 
 /**
  * GET /api/compliance/cb
- * Calculate Compliance Balance for a ship
- * 
- * Query params:
- * - shipId: string (required) - Ship identifier
- * - year: number (required) - Compliance year (2025-2030)
- * - routeId: string (optional) - Specific route to use
- * 
- * Example: GET /api/compliance/cb?shipId=SHIP001&year=2025
+ * Calculate Compliance Balance (without auto-banking)
  */
 router.get('/cb', (req, res, next) => {
   ComplianceController.calculateCB(req, res, next);
 });
 
-// Export the router
+/**
+ * POST /api/compliance/calculate-and-bank
+ * Calculate CB and automatically bank surplus
+ */
+router.post('/calculate-and-bank', (req, res, next) => {
+  ComplianceController.calculateAndBankSurplus(req, res, next);
+});
+
+/**
+ * GET /api/compliance/saved-cb
+ * Get saved Compliance Balance from database
+ */
+router.get('/saved-cb', (req, res, next) => {
+  ComplianceController.getSavedComplianceBalance(req, res, next);
+});
+
+/**
+ * GET /api/compliance/adjusted-cb
+ * Get Adjusted CB (CB + banking credits)
+ */
+router.get('/adjusted-cb', (req, res, next) => {
+  ComplianceController.getAdjustedCB(req, res, next);
+});
+
 export default router;
