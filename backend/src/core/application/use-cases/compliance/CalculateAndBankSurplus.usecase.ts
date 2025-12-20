@@ -84,7 +84,7 @@ export class CalculateAndBankSurplusUseCase {
    * Execute the use case
    */
   async execute(input: CalculateAndBankSurplusInput): Promise<CalculateAndBankSurplusOutput> {
-    console.log(`🧮 [UseCase] CalculateAndBankSurplus. execute() called`);
+    console.log(`🧮 [UseCase] CalculateAndBankSurplus.execute() called`);
     console.log(`   Ship:  ${input.shipId}, Year: ${input.year}`);
     console.log(`   Auto-bank surplus: ${input.autoBankSurplus !== false ?  'YES' : 'NO'}`);
 
@@ -92,7 +92,7 @@ export class CalculateAndBankSurplusUseCase {
     this.validateInput(input);
 
     // Default autoBankSurplus to true if not specified
-    const shouldAutoBankSurplus = input. autoBankSurplus !== false;
+    const shouldAutoBankSurplus = input.autoBankSurplus !== false;
 
     // Step 1: Get route data
     let route;
@@ -106,7 +106,7 @@ export class CalculateAndBankSurplusUseCase {
       }
     } else {
       console.log(`🔍 [UseCase] Using baseline route`);
-      route = await this. routeRepository.findBaseline();
+      route = await this.routeRepository.findBaselineByShip(input.shipId, input.year);
       
       if (!route) {
         throw new Error('No baseline route found.  Please set a baseline route first.');
@@ -120,8 +120,8 @@ export class CalculateAndBankSurplusUseCase {
     
     const cb = ComplianceBalance.createFromRoute(
       input.shipId,
-      input. year,
-      route. getFuelConsumption(),
+      input.year,
+      route.getFuelConsumption(),
       route.getGHGIntensity(),
       1.0
     );
@@ -162,7 +162,7 @@ export class CalculateAndBankSurplusUseCase {
       );
 
       // Save to database
-      const savedRecord = await this.bankingRepository. save(bankingRecord);
+      const savedRecord = await this.bankingRepository.save(bankingRecord);
 
       const newBalance = savedRecord.getRemainingBalance();
       const newBalanceTonnes = newBalance / 1000000;

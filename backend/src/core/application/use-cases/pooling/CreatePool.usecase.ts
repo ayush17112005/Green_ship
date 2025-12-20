@@ -114,7 +114,7 @@ export class CreatePoolUseCase {
         }
       } else {
         // Use baseline route
-        route = await this.routeRepository.findBaseline();
+        route = await this.routeRepository.findBaselineByShip(shipInput.shipId, input.year);
         if (!route) {
           throw new Error('No baseline route found. Please set a baseline route first.');
         }

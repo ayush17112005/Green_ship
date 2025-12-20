@@ -16,45 +16,48 @@ export class RouteModel {
 
   // Primary key - auto-generated UUID
   @PrimaryGeneratedColumn('uuid')
-  id!: string;  // ← Add ! here too
+  id!: string;  
 
   // Route identifier (like R001, R002)
   @Column({ type: 'varchar', length: 50, unique: true })
-  route_id!: string;  // ← Add !
+  route_id!: string;  
+
+  @Column({ type: 'varchar', length: 50 })
+  ship_id!: string;
 
   // Type of vessel (Container, Tanker, etc.)
   @Column({ type: 'varchar', length: 50 })
-  vessel_type!: string;  // ← Add !
+  vessel_type!: string;  
 
   // Type of fuel (HFO, LNG, MGO)
   @Column({ type: 'varchar', length: 50 })
-  fuel_type!: string;  // ← Add !
+  fuel_type!: string;  
 
   // Year of route (e.g., 2024, 2025)
   @Column({ type: 'int' })
-  year!: number;  // ← Add !
+  year!: number;  
 
   // GHG Intensity in gCO₂e/MJ
   @Column({ type: 'decimal', precision: 10, scale: 4 })
-  ghg_intensity!: number;  // ← Add ! (you had ghg_emissions, should be ghg_intensity)
+  ghg_intensity!: number;  
 
   // Fuel consumption in tonnes
   @Column({ type: 'decimal', precision: 10, scale: 2 })
-  fuel_consumption!: number;  // ← Add !
+  fuel_consumption!: number;  
 
   // Distance in kilometers
   @Column({ type: 'decimal', precision: 10, scale: 2 })
-  distance!: number;  // ← Add !
+  distance!: number;  
 
   // Is this the baseline route?
   @Column({ type: 'boolean', default: false })
-  is_baseline!: boolean;  // ← Add !
+  is_baseline!: boolean; 
 
   // When was this record created?
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  created_at!: Date;  // ← Fixed!
+  created_at!: Date;  
 
   // When was this record last updated?
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  updated_at!: Date;  // ← Fixed!
+  updated_at!: Date; 
 }

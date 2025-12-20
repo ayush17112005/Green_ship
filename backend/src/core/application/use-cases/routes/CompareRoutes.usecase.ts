@@ -27,6 +27,7 @@ const FUELEU_TARGETS = {
  */
 export interface RouteComparison {
   routeId: string;
+  ship_id: string;
   vesselType: string;
   fuelType: string;
   year: number;
@@ -43,12 +44,15 @@ export interface RouteComparison {
 export interface ComparisonResponse {
   baseline: {
     routeId: string;
+    ship_id: string;
     vesselType: string;
     fuelType: string;
     ghgIntensity: number;
+    year: number
   };
   target: number;  // FuelEU target for the year
   year: number;
+  ship_id: string;
   comparisons: RouteComparison[];
 }
 
@@ -57,22 +61,30 @@ export class CompareRoutesUseCase {
   constructor(private routeRepository: IRouteRepository) {}
 
   /**
-   * Execute the comparison
+   * Execute the comparison for the specific and year
    * 
-   * @param year - Year for FuelEU target (2025-2030)
+   * @param shipId - Ship identifier (e.g., 'SHIP001')
+   * @param year - Year for FuelEU target (2024-2030)
    * @returns Promise with comparison results
    */
-  async execute(year: number = 2025): Promise<ComparisonResponse> {
-    console.log(`📊 [UseCase] CompareRoutes.execute() called for year ${year}`);
-
+  async execute(ship_id: string, year: number = 2025): Promise<ComparisonResponse> {
+    console.log(`📊 [UseCase] CompareRoutes.execute() called for ship_id ${ship_id} in year ${year} `);
+    
+    //Validate input
+    if(!ship_id){
+      throw new Error('Ship ID is required.');
+    }
+    if(year < 2024 || year > 2030){
+      throw new Error('Year must be between 2024 and 2030.');
+    }
     // Step 1: Get baseline route
-    const baselineRoute = await this.routeRepository.findBaseline();
+    const baselineRoute = await this.routeRepository.findBaselineByShip(ship_id, year);
     
     if (!baselineRoute) {
       throw new Error('No baseline route found. Please set a baseline first.');
     }
 
-    console.log(`✅ [UseCase] Found baseline: ${baselineRoute.getRouteId()}`);
+    console.log(`✅ [UseCase] Found baseline: ${baselineRoute.getRouteId()} (${baselineRoute.getFuelType()})`);
 
     // Step 2: Get FuelEU target for the year
     const target = FUELEU_TARGETS[year as keyof typeof FUELEU_TARGETS] || FUELEU_TARGETS[2025];
@@ -80,7 +92,7 @@ export class CompareRoutesUseCase {
     console.log(`🎯 [UseCase] FuelEU ${year} target: ${target} gCO₂e/MJ`);
 
     // Step 3: Get all routes
-    const allRoutes = await this.routeRepository.findAll();
+    const allRoutes = await this.routeRepository.findAllSameShip(ship_id, year);
     
     console.log(`📋 [UseCase] Comparing ${allRoutes.length} routes`);
 
@@ -99,13 +111,15 @@ export class CompareRoutesUseCase {
         
         // Calculate surplus or deficit
         // Using route's fuel consumption for calculation
-        const energyInScope = route.getFuelConsumption() * 41000; // MJ
+        const fuelConsumption = route.getFuelConsumption(); // tonnes
+        const energyInScope = fuelConsumption * 41000; // MJ
         const actualEmissions = ghgIntensity * energyInScope; // gCO₂e
         const targetEmissions = target * energyInScope; // gCO₂e
         const difference = targetEmissions - actualEmissions; // Positive = surplus, Negative = deficit
         
         return {
           routeId: route.getRouteId(),
+          ship_id: route.getShipId(),
           vesselType: route.getVesselType(),
           fuelType: route.getFuelType(),
           year: route.getYear(),
@@ -123,12 +137,15 @@ export class CompareRoutesUseCase {
     return {
       baseline: {
         routeId: baselineRoute.getRouteId(),
+        ship_id: baselineRoute.getShipId(),
         vesselType: baselineRoute.getVesselType(),
         fuelType: baselineRoute.getFuelType(),
         ghgIntensity: baselineRoute.getGHGIntensity(),
+        year: baselineRoute.getYear()
       },
       target: target,
       year: year,
+      ship_id: ship_id,
       comparisons: comparisons,
     };
   }

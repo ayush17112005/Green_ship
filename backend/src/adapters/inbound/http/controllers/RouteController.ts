@@ -54,6 +54,7 @@ export class RouteController {
       const routesData = routes.map(route => ({
         id: route.getId(),
         routeId: route.getRouteId(),
+        ship_id: route.getShipId(),
         vesselType: route.getVesselType(),
         fuelType: route.getFuelType(),
         year: route.getYear(),
@@ -117,13 +118,17 @@ export class RouteController {
     try {
       console.log('🌐 [Controller] GET /api/routes/comparison called');
       
+      const ship_id = req.query.ship_id as string;
+      if(!ship_id){
+        throw new Error('ship_id query parameter is required');
+      }
       // Get year from query parameter (default: 2025)
       const year = req.query.year ? parseInt(req.query.year as string) : 2025;
       
       console.log(`📊 [Controller] Comparing routes for year ${year}`);
 
       // Call use case
-      const comparison = await this.compareRoutesUseCase.execute(year);
+      const comparison = await this.compareRoutesUseCase.execute(ship_id, year);
 
       console.log(`✅ [Controller] Comparison complete - ${comparison.comparisons.length} routes compared`);
 

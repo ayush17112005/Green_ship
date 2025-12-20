@@ -199,7 +199,7 @@ export class ComplianceController {
     try {
       console.log('🌐 [Controller] GET /api/compliance/saved-cb called');
       
-      const shipId = req.query.shipId as string;
+      const shipId = req.query.ship_id as string;
       const yearParam = req.query.year as string;
 
       if (!shipId) {
@@ -291,7 +291,7 @@ export class ComplianceController {
 
       console.log(`🔍 [Controller] Getting adjusted CB for ship: ${shipId}, year: ${year}`);
 
-      const result = await this.getAdjustedCBUseCase. execute({
+      const result = await this.getAdjustedCBUseCase.execute({
         shipId,
         year,
       });

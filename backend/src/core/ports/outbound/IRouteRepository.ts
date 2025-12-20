@@ -26,6 +26,14 @@ export interface IRouteRepository {
    */
   findAll(): Promise<Route[]>;
 
+
+  /**
+   * Get all routes of a particular ship in a particular year
+   * @param ship_id - The ship identifier
+   * @param year - The year of the routes
+   * @returns Promise with array of Route Entities for shame ship
+   */
+  findAllSameShip(ship_id: string, year: number): Promise<Route[]>;
   /**
    * Find a single route by its ID
    * 
@@ -43,11 +51,17 @@ export interface IRouteRepository {
   findByRouteId(routeId: string): Promise<Route | null>;
 
   /**
+   * Find a routes by its ship_id
+   * @param ship_id - The ship identifier (SH001, SH002, etc.)
+   * @returns Promise with 
+   */
+  findByShipId(ship_id: string): Promise<Route | null>;
+  /**
    * Find the baseline route (only one can exist)
    * 
    * @returns Promise with baseline Route or null if none set
    */
-  findBaseline(): Promise<Route | null>;
+  findBaselineByShip(ship_id: string, year: number): Promise<Route | null>;
 
   /**
    * Save a new route to database

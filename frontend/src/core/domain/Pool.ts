@@ -1,40 +1,28 @@
-export interface PoolMember {
-  shipId: string;
-  complianceBalance: number;
-  complianceBalanceTonnes: number;
-  contribution: 'surplus' | 'deficit';
-}
-
 export interface Pool {
-  id?: string;
+  id: string;
   poolName: string;
   year: number;
-  memberCount: number;
-  members: PoolMember[];
   totalCB: number;
   totalCBTonnes: number;
-  totalSurplus: number;
-  totalDeficit: number;
-  totalSurplusTonnes: number;
-  totalDeficitTonnes: number;
-  surplusMembers?: number;
-  deficitMembers?: number;
   isCompliant: boolean;
+  memberCount: number;
+  members: PoolMember[];
   status: 'compliant' | 'non-compliant';
-  penalty: number;
-  penaltyPerMember: number;
-  createdBy?: string;
-  createdAt: string;
-  description?: string;
 }
 
-export interface PoolSummary {
-  id?: string;
-  poolName: string;
+export interface PoolMember {
+  shipId: string;
+  routeId?:  string;
+  complianceBalance:  number;
+  complianceBalanceTonnes:  number;
+  contribution: string;  // 'surplus' or 'deficit'
+}
+
+export interface AdjustedCB {
+  shipId: string;
   year: number;
-  memberCount: number;
-  totalCBTonnes: number;
+  originalCB: number;
+  bankingBalance: number;
+  adjustedCB: number;      // originalCB + bankingBalance
   isCompliant: boolean;
-  status: 'compliant' | 'non-compliant';
-  createdAt: string;
 }

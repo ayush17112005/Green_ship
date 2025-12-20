@@ -4,31 +4,9 @@ export interface Route {
   vesselType: string;
   fuelType: string;
   year: number;
-  ghgIntensity: number;
-  fuelConsumption: number;
-  distance: number;
-  totalEmissions: number;
+  ghgIntensity: number;        // gCO₂e/MJ
+  fuelConsumption: number;     // tonnes
+  distance: number;             // km
+  totalEmissions:  number;       // tonnes CO₂e
   isBaseline: boolean;
-}
-
-export interface RouteComparison {
-  baseline: {
-    routeId: string;
-    vesselType: string;
-    fuelType: string;
-    ghgIntensity: number;
-  };
-  target: number;
-  year: number;
-  comparisons: Array<{
-    routeId: string;
-    vesselType: string;
-    fuelType: string;
-    year: number;
-    ghgIntensity: number;
-    percentDiffFromBaseline: number;
-    compliant: boolean;
-    surplus: number;
-    deficit: number;
-  }>;
 }

@@ -36,7 +36,7 @@ export class RouteRepository implements IRouteRepository {
   }
 
   /**
-   * Get all routes from database
+   * Get all routes from database for a particular ship
    */
   async findAll(): Promise<Route[]> {
     // Find all routes in database
@@ -46,6 +46,15 @@ export class RouteRepository implements IRouteRepository {
     return routeModels.map(model => this.toDomain(model));
   }
 
+  /**
+   * Get all routes from database for a particular ship
+   */
+  async findAllSameShip(ship_id: string, year: number): Promise<Route[]> {
+    const routeModels = await this.repository.find({
+      where: { ship_id: ship_id, year: year }
+    });
+    return routeModels.map(model => this.toDomain(model));
+  }
   /**
    * Find route by UUID
    */
@@ -79,14 +88,24 @@ export class RouteRepository implements IRouteRepository {
     return this.toDomain(routeModel);
   }
 
+  async findByShipId(ship_id: string): Promise<Route | null> {
+    const routeModel = await this.repository.findOne({
+      where: { ship_id: ship_id }
+    });
+    if (!routeModel) {
+      return null;
+    }
+    return this.toDomain(routeModel);
+  }
   /**
    * Find the baseline route
    */
-  async findBaseline(): Promise<Route | null> {
+  async findBaselineByShip(ship_id: string, year: number): Promise<Route | null> {
     const routeModel = await this.repository.findOne({
-      where: { is_baseline: true }
+      where: { is_baseline: true, ship_id: ship_id, year: year }
     });
-
+    console.log(`🔍 [Repository] findBaselineByShip: Queried baseline for ship_id ${ship_id} in year ${year}`)
+    console.log(routeModel);
     if (!routeModel) {
       return null;
     }
@@ -147,8 +166,17 @@ export class RouteRepository implements IRouteRepository {
    */
   async setBaseline(routeId: string): Promise<Route> {
     // Step 1: Remove baseline from all routes
+    const route = await this.findByRouteId(routeId);
+    if(!route){
+      throw new Error(`Route ${routeId} not found`);
+    }
+    const ship_id = route.getShipId();
+    const year = route.getYear();
     await this.repository.update(
-      { is_baseline: true },  // Find routes where is_baseline = true
+      { is_baseline: true,
+        ship_id: ship_id,
+        year: year
+      },  // Find routes where is_baseline = true
       { is_baseline: false }  // Set them to false
     );
 
@@ -178,6 +206,7 @@ export class RouteRepository implements IRouteRepository {
     return new Route({
       id: model.id,
       routeId: model.route_id,
+      ship_id: model.ship_id,
       vesselType: model.vessel_type as VesselType,
       fuelType: model.fuel_type as FuelType,
       year: model.year,
@@ -196,6 +225,7 @@ export class RouteRepository implements IRouteRepository {
     
     // Set all properties
     model.route_id = route.getRouteId();
+    model.ship_id = route.getShipId();
     model.vessel_type = route.getVesselType();
     model.fuel_type = route.getFuelType();
     model.year = route.getYear();

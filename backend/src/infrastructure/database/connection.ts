@@ -35,7 +35,7 @@ export const AppDataSource = new DataSource({
   logging: true,
   
   // All database models (entities)
-  entities: [RouteModel, BankingRecordModel, PoolModel, ComplianceBalanceModel,  PoolMemberModel,],
+  entities: [RouteModel, BankingRecordModel, PoolModel, ComplianceBalanceModel,  PoolMemberModel],
   
   // Migrations folder
   migrations: ['src/infrastructure/database/migrations/*.ts'],

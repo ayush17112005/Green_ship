@@ -18,7 +18,7 @@ const router = Router();
  * POST /api/pools
  * Create a new pooling agreement
  */
-router.post('/', (req, res, next) => {
+router.post('/createPool', (req, res, next) => {
   PoolingController.createPool(req, res, next);
 });
 

@@ -57,7 +57,7 @@ export class GetComplianceBalanceUseCase {
 
     if (!cb) {
       throw new Error(
-        `No compliance balance found for ship ${input. shipId} in year ${input.year}.  ` +
+        `No compliance balance found for ship ${input.shipId} in year ${input.year}.  ` +
         `Please calculate CB first using POST /compliance/calculate-and-bank`
       );
     }

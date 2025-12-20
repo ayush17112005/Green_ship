@@ -51,7 +51,7 @@ export class GetAdjustedCBUseCase {
    */
   async execute(input: GetAdjustedCBInput): Promise<GetAdjustedCBOutput> {
     console.log(`🔍 [UseCase] GetAdjustedCB.execute() called`);
-    console.log(`   Ship: ${input.shipId}, Year: ${input. year}`);
+    console.log(`   Ship: ${input.shipId}, Year: ${input.year}`);
 
     // Validate
     this.validateInput(input);
